@@ -18,10 +18,10 @@ for theme, (ink, soft, red, green) in THEMES.items():
            f'<text x="0" y="44" font-size="14" fill="{soft}">Proven maximum after each change to the 2014 loan contract, $ million</text>']
     for i, (label, edits) in enumerate(BARS):
         v, y = taken[frozenset(edits)], 64 + i * 49
-        w = v / 250 * 480
+        w = v / 250 * 464
         out.append(f'<text x="0" y="{y + 25}" font-size="15" fill="{ink}">{label}</text>')
         if v:
-            out.append(f'<path d="M290 {y + 7}h{w - 4:.0f}q4 0 4 4v20q0 4 -4 4h-{w - 4:.0f}z" fill="{red}"/>')
-        out.append(f'<text x="{290 + w + 10:.0f}" y="{y + 26}" font-size="17" font-weight="600" fill="{ink if v else green}">{f"${v:.0f}m" if v else "$0. Nothing can leave."}</text>')
-    out.append(f'<path d="M290 64v196" stroke="{soft}" stroke-width="1"/></svg>')
+            out.append(f'<path d="M304 {y + 7}h{w - 4:.0f}q4 0 4 4v20q0 4 -4 4h-{w - 4:.0f}z" fill="{red}"/>')
+        out.append(f'<text x="{304 + w + 10:.0f}" y="{y + 26}" font-size="17" font-weight="600" fill="{ink if v else green}">{f"${v:.0f}m" if v else "$0. Nothing can leave."}</text>')
+    out.append(f'<path d="M304 64v196" stroke="{soft}" stroke-width="1"/></svg>')
     (ROOT / "docs" / "img" / f"leak-{theme}.svg").write_text("\n".join(out) + "\n")
