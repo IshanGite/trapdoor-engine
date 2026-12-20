@@ -7,6 +7,8 @@
   <img src="docs/img/leak-light.svg" alt="Most of the J.Crew brand that can legally leave the lenders, in millions of dollars. As signed: 250. After crossing out the famous clause: 100. After the lenders' actual 2017 changes: 10. After the two-rule fix the engine found: 0.">
 </picture>
 
+**[Play it in your browser](https://ishangite.github.io/trapdoor-engine/)**: pick a fix and watch the solver find the next way out. Every term is explained.
+
 In December 2016 J.Crew moved most of its own brand name, the thing its lenders were counting on, out of their reach. It valued the piece at "approximately $250 million". It said the contract allowed it, and lenders have called this kind of gap a "trapdoor" ever since.
 
 This engine reads the rules of that 2014 contract as logic and answers three questions:

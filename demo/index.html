@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Trapdoor master guide</title>
-<meta name="claude:search" content="Complete guide to the Trapdoor project: a playable model of the 2014 J.Crew loan contract, where the reader picks fixes and a solver finds the next legal way to move the brand out of the lenders' reach. Also covers the study of private loan values from SEC filings, forecasts, results that failed, tools, code map and a glossary of finance terms. White page, black type, one yellow figure.">
+<meta name="description" content="Play the 2014 J.Crew loan contract. Pick a fix, and a solver finds the next legal way to move the brand out of the lenders’ reach.">
+<meta property="og:title" content="Trapdoor: how $250 million of a brand could slip past its lenders">
+<meta property="og:description" content="A real loan contract you can play. Pick a fix and watch the solver find the next way out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishangite.github.io/trapdoor-engine/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
@@ -123,7 +127,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div><table class="stack"><thead><tr><th>Part</th><th>Question</th><th>Answer</th></tr></thead><tbody>
 <tr><td>Contract engine</td><td>Can the lenders’ <a class="t" href="#g-collateral" data-k="collateral">collateral</a> legally leave?</td><td>Yes, $250 million of it, with a proof that this is the most.</td></tr>
 <tr><td>Marks study</td><td>Do lenders value the same loan differently, and does that warn of trouble?</td><td>They do. As a warning it looked strong in old data and failed on new data.</td></tr>
-<tr><td>Forecasts</td><td>Can anyone see the next cut in value coming?</td><td>Partly. The rules for a public test are registered. Nothing has been forecast live yet.</td></tr>
+<tr><td>Forecasts</td><td>Can anyone see the next cut in value coming?</td><td>Partly. The first public forecast came out on 20 December 2026, and is not scored yet.</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -249,7 +253,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 
 <section class="band" id="forecast"><div class="in">
-<h2>Forecasts: two weak signals, about to face a public test</h2>
+<h2>Forecasts: two weak signals, now facing a public test</h2>
 <div class="two"><div>
 <h3 style="margin-top:0">Which loans get cut next?</h3>
 <p>Take every loan marked 95 or higher. Will it suffer a <a class="t" href="#g-markdown" data-k="markdown">markdown</a> within three months? That is 125,873 cases and 1,502 cuts. History is replayed in order, which is called <a class="t" href="#g-walk-forward" data-k="walk-forward">walk-forward</a> testing.</p>
@@ -274,7 +278,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <li><b>Score once</b>When the next filings arrive. A changed file is refused.</li>
 <li><b>Decide</b>After four quarters, under rules fixed today.</li>
 </ol>
-<p>The full model replaces the simple one only if its pooled gain is clearly above zero <b>and</b> it wins at least three quarters. The discount counts as a warning only if a <a class="t" href="#g-permutation-test" data-k="permutation test">permutation test</a> gives less than a 5% chance of luck. If fewer than three forecasts are published in time, there is no decision. A trial run on the September 2026 loans produced 14,519 forecasts from 136 funds.</p>
+<p>The full model replaces the simple one only if its pooled gain is clearly above zero <b>and</b> it wins at least three quarters. The discount counts as a warning only if a <a class="t" href="#g-permutation-test" data-k="permutation test">permutation test</a> gives less than a 5% chance of luck. If fewer than three forecasts are published in time, there is no decision. The first forecast is out: <a href="https://github.com/IshanGite/trapdoor-marks/tree/main/forecasts/2026-09-30">14,519 loans at 136 funds</a>, published on 20 December 2026 and not scored yet.</p>
 </div></section>
 
 <section class="band grey" id="built"><div class="in">
@@ -288,7 +292,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <tr><td>NumPy</td><td>The statistics. The regression and the <a class="t" href="#g-bootstrap" data-k="bootstrap">bootstrap</a> are written out by hand, with no machine-learning library.</td></tr>
 <tr><td>YAML files</td><td>The contract rules and the test rules, readable without knowing Python.</td></tr>
 <tr><td>SHA-256</td><td>Fingerprints for input files, forecasts and registered code.</td></tr>
-<tr><td>pytest</td><td>116 automatic tests: 83 for the study and forecasts, 33 for the engine.</td></tr>
+<tr><td>pytest</td><td>118 automatic tests: 85 for the study and forecasts, 33 for the engine.</td></tr>
 <tr><td>GitHub Pages</td><td>The public explorer of 330 borrowers and 41 managers.</td></tr>
 </tbody></table>
 <h3>Where the data comes from</h3>
@@ -325,7 +329,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <li><b>Name matching was not checked by a person.</b> An AI reviewed 44 wide gaps: 42 were the same company, 1 was not, 1 was unclear.</li>
 <li><b>The first registered test, M1, is weak.</b> A data fault found later removes most of its sample, and its claim that no outcome had been seen was not fully accurate. It stays as registered, with the errors listed.</li>
 <li><b>Few dates.</b> Twelve quarters for loans and ten for funds, with one real shock. The ranges are probably too narrow.</li>
-<li><b>Dates are self-reported.</b> Git lets an author set commit times. F1 will rely on public upload times.</li>
+<li><b>Dates are self-reported.</b> Git lets an author set commit times. F1 relies on public upload times.</li>
 <li><b>Some funds do not add up.</b> Eight listed funds’ loans still miss their balance sheet by more than 3%, unexplained.</li>
 </ul>
 </div></div>
@@ -338,7 +342,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <tr><td>Contract engine</td><td>Finished and public on <a href="https://github.com/IshanGite/trapdoor-engine">GitHub</a>: solver, proof, referee, repairs, 33 tests.</td></tr>
 <tr><td>Filing search</td><td>Finished: 409 documents read.</td></tr>
 <tr><td>F1 rules and code</td><td>Registered and public since 20 December 2026. They cannot change now.</td></tr>
-<tr><td>First public forecast</td><td>Must be out by 31 January 2027.</td></tr>
+<tr><td>First public forecast</td><td>Published on 20 December 2026. Three more quarters follow.</td></tr>
 <tr><td>F1 verdict</td><td>After the fourth quarter is scored, around the end of 2027.</td></tr>
 </tbody></table>
 </div></section>
@@ -438,7 +442,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.t');if(!a)retu
 $('#dx').onclick=()=>{$('#def').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#def').hidden=true});
 $('#gfind').oninput=e=>{const q=e.target.value.trim().toLowerCase();for(const d of $('#gl').children)d.hidden=!d.textContent.toLowerCase().includes(q)};
-addEventListener('claude:export',e=>e.detail.setRows('#firms',D.firms.map(f=>({Company:f[0],Filed:f[1],'Brand safeguard wording nearby':f[2],Link:f[3]}))));
 }
 </script>
 </body>
