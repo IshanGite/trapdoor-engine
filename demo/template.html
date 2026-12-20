@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trapdoor master guide</title>
+<meta name="claude:search" content="Complete guide to the Trapdoor project: a playable model of the 2014 J.Crew loan contract, where the reader picks fixes and a solver finds the next legal way to move the brand out of the lenders' reach. Also covers the study of private loan values from SEC filings, forecasts, results that failed, tools, code map and a glossary of finance terms. White page, black type, one yellow figure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f3f5);--soft:light-dark(#56616d,#a6b0bb);--line:light-dark(#d5dade,#343d47);--panel:light-dark(#f1f3f5,#1a2028);--key:#ffd84a;--out:light-dark(#dfe3e7,#262e37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+.band{padding-block:clamp(32px,4.5vw,68px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.grey{background:var(--panel)}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(26px,3.2vw,36px);max-width:34ch;margin-bottom:18px}
+h3{font-size:19px;line-height:1.3;margin:30px 0 8px}
+p,li{max-width:68ch}p{margin:0 0 14px}ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:7px}
+a{color:inherit;text-underline-offset:3px}
+.lede{font-size:18px;margin-top:14px;max-width:62ch}
+.small{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px 56px;align-items:start}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}nav .scroll{display:flex;gap:4px;padding-inline:max(5vw - 10px,6px,50vw - 600px)}
+nav a{flex:none;padding:12px 10px;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+.t{text-decoration:underline dotted;text-decoration-thickness:1.5px;cursor:help}
+:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);border-radius:6px;cursor:pointer;font-weight:500}
+button[aria-pressed=true],button[aria-current=step]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+/* the game */
+#game{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;margin-top:28px}
+#map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 84px;min-height:330px}
+.zone{border:1.5px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.zone.gone{background:var(--out);border-style:dashed;border-color:var(--soft)}
+.zone h3{font-size:14px;margin:0;line-height:1.35}.zone .small{font-size:13px;line-height:1.35;margin:2px 0 0}
+.co{position:relative;z-index:2;background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:9px 10px;font-size:14px;line-height:1.3;font-weight:500}
+.co.none{border-color:var(--line);color:var(--soft)}
+.co b{display:block;margin-top:6px;padding:4px 7px;background:var(--ink);color:var(--bg);border-radius:3px;font-size:14px;width:max-content;max-width:100%}
+.co i{display:block;font-style:normal;font-size:13px;color:var(--soft);font-weight:400}
+#wires,#tags{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}#tags{z-index:3}
+.zone header{position:relative;z-index:2;background:inherit}
+.key{background:var(--key);color:#101418;padding:14px 16px;border-radius:6px}
+.key strong{display:block;font-size:clamp(38px,5vw,54px);line-height:1;letter-spacing:-.02em}
+.key span{display:block;margin-top:6px;font-size:15px;line-height:1.4}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:700;padding:0;margin-bottom:4px}
+label.fix{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.4}
+.fix input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#steps{list-style:none;padding:0;margin:16px 0 0}
+#steps li{max-width:none}#steps button{width:100%;text-align:left;border-color:var(--line);margin-bottom:6px;line-height:1.4;font-weight:400}
+#steps button b{font-weight:700}
+#steps a{font-size:14px}
+/* charts and flows */
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:68ch;line-height:1.5}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 34px;list-style:none;padding:0;margin:18px 0}
+.flow li{position:relative;border:1.5px solid var(--ink);border-radius:8px;padding:12px;background:var(--bg);font-size:15px;line-height:1.45;margin:0}
+.flow li b{display:block}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-28px;top:calc(50% - 14px);font-size:20px;line-height:28px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;line-height:1.35}
+.bar>span:last-child{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.bar u{height:20px;background:var(--ink);border-radius:0 4px 4px 0;text-decoration:none;min-width:2px}
+.bar.mute u{background:var(--soft)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:1px solid var(--soft)}
+.cols div{flex:1;background:var(--ink);border-radius:4px 4px 0 0;position:relative}.cols div.pre{background:var(--soft)}
+.cols small{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px}
+.yrs{display:flex;gap:3px;font-size:13px;color:var(--soft)}.yrs span{flex:1;text-align:center}
+.ci{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14px;line-height:1.35;padding:7px 0}
+.ci .track{position:relative;height:22px}.ci .track s,.ci .track q,.ci .track em{position:absolute;top:0}
+.ci s{height:2px;margin-top:10px;background:var(--ink)}.ci q{width:12px;height:12px;margin:5px 0 0 -6px;border-radius:50%;background:var(--ink);quotes:none}
+.ci em{height:22px;border-left:2px dashed var(--soft);left:25%}
+.ci q::before,.ci q::after{content:none}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px}
+code{font-size:.92em;overflow-wrap:anywhere}
+.box{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--bg)}
+.box th{position:sticky;top:0;background:var(--bg)}
+input[type=search]{width:100%;max-width:360px;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);margin-bottom:12px}
+dl.g{columns:2 380px;column-gap:56px;margin:0}dl.g div{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0;font-size:15px;line-height:1.5}
+#def{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:8px;padding:14px 16px;z-index:9;box-shadow:0 6px 24px #0005}
+#def[hidden]{display:none}#def p{margin:4px 0 8px;font-size:15px}#def button{border-color:var(--bg);background:transparent;color:var(--bg)}
+@media(max-width:940px){#game{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+#map{grid-template-columns:minmax(0,1fr);gap:46px}.zone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.zone header{grid-column:1/-1}
+.co b{font-size:13px;padding:3px 5px}.co{padding:8px}
+.flow{gap:34px}.flow li:not(:last-child)::after{content:"↓";right:auto;left:20px;top:calc(100% + 2px)}
+.bar,.ci{grid-template-columns:minmax(0,1fr);gap:3px}.ci{grid-template-columns:minmax(0,1fr) 3.2em}.ci>:first-child{grid-column:1/-1}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:clamp(28px,3vw,44px)"><div class="in">
+<h1>Trapdoor finds the legal way to walk off with a lender’s collateral</h1>
+<p class="lede">In 2014 lenders gave J.Crew $1.567 billion, with its brand as [[collateral]]. The contract let the company give $250 million of that brand away. This program reads the rules and finds the route by itself. Tick the fixes you would ask for, and it attacks again.</p>
+<div id="game">
+<div>
+<div id="map" role="img" aria-label="Where the brand is held after each move"></div>
+<ol id="steps" aria-label="The moves"></ol>
+</div>
+<div>
+<div class="key" role="status" aria-live="polite"><strong id="amt">$250 million</strong><span id="say">can leave, under the contract as signed.</span></div>
+<fieldset><legend>Your fixes to the contract</legend><div id="fixes"></div></fieldset>
+<div class="row"><button id="p-none" type="button">As signed, 2014</button><button id="p-real" type="button">What the lenders changed, 2017</button><button id="p-best" type="button">The pair that works</button></div>
+</div>
+</div>
+<p class="small" style="margin-top:18px">All 64 combinations were solved in advance, and each answer was proved to be the maximum for any number of moves. “Leaves” means given away: a sale at a fair price does not count, because the lenders get the money. One input is an assumption and one point is open, both <a href="#limits">explained below</a>.</p>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#story">J.Crew</a><a href="#engine">The engine</a><a href="#others">Other companies</a><a href="#world">Private loans</a><a href="#marks">The marks study</a><a href="#forecast">Forecasts</a><a href="#built">How it is built</a><a href="#limits">Limits</a><a href="#status">Status</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band"><div class="in two">
+<div><h2>The whole project in one minute</h2>
+<p>Companies borrow trillions of dollars in private, in contracts almost nobody reads and at values almost nobody can check. Trapdoor uses free public filings to ask two questions about those loans.</p>
+<p>Words with a dotted underline are finance or statistics terms. Tap one to see what it means.</p></div>
+<div><table class="stack"><thead><tr><th>Part</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Contract engine</td><td>Can the lenders’ [[collateral]] legally leave?</td><td>Yes, $250 million of it, with a proof that this is the most.</td></tr>
+<tr><td>Marks study</td><td>Do lenders value the same loan differently, and does that warn of trouble?</td><td>They do. As a warning it looked strong in old data and failed on new data.</td></tr>
+<tr><td>Forecasts</td><td>Can anyone see the next cut in value coming?</td><td>Partly. The rules for a public test are registered. Nothing has been forecast live yet.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band grey" id="story"><div class="in">
+<h2>J.Crew moved its brand out of reach, one legal step at a time</h2>
+<div class="two"><div>
+<p>J.Crew was bought in 2011 in a [[leveraged buyout]], so the company itself owed the debt. Its 2014 [[loan agreement]] was a $1.567 billion [[term loan]]. If J.Crew could not pay, lenders could take its property, and the most valuable piece was the name.</p>
+<p>The contract had a [[covenant]] against giving property away. Like every such contract it also had exceptions, called [[basket|baskets]]. Three of them fit together in a way the lenders had not planned for:</p>
+<ol>
+<li>Up to <b>$150 million</b> may go to a company in the group that does not back the loan.</li>
+<li>Another <b>$100 million</b> may go to anyone, for any reason.</li>
+<li>A company that does not back the loan may pass on whatever it was given, <b>with no limit</b>. This is clause (t), the trapdoor.</li>
+</ol>
+<p>Put $150 million and $100 million into one overseas company. Let that company pass all $250 million to a company [[unrestricted subsidiary|declared outside the contract]]. Every step is allowed, and the lenders’ [[lien]] falls away.</p>
+</div><div>
+<table class="stack"><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody>
+<tr><td>March 2014</td><td>The loan contract is signed, clause (t) included.</td></tr>
+<tr><td>December 2016</td><td>J.Crew moves 72.04% of the brand out. It puts the [[fair market value]] at about $250 million, which makes the whole brand worth about $347 million.</td></tr>
+<tr><td>February 2017</td><td>J.Crew sues the lenders’ agent, asking a court to confirm the move was allowed.</td></tr>
+<tr><td>July 2017</td><td>Most lenders agree to a deal. The other 27.96% moves too, and the contract gets an [[amendment]] that crosses out clause (t).</td></tr>
+<tr><td>May 2020</td><td>J.Crew files for [[bankruptcy]].</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:14px">Lawyers now call this move “the J.Crew trapdoor”, and the clause that tries to stop it a [[blocker|“J.Crew blocker”]].</p>
+</div></div>
+<h3>Why the match matters</h3>
+<p>The engine was given the contract’s rules, one balance-sheet fact and a size for the brand. The route and the answer were not given to it. It returned <b>$250,000,000</b>, and J.Crew’s own filing says “approximately $250 million”. The limit was there to be found on the day the contract was signed.</p>
+<p>One caution. The brand’s size, $347 million, comes from that later filing, and the rules were picked by someone who knew the story. The size does not drive the answer: with a brand worth $1 billion or $5 billion, the limit is still $250 million.</p>
+</div></section>
+
+<section class="band" id="engine"><div class="in">
+<h2>How the engine works</h2>
+<ol class="flow" aria-label="Five stages of the engine">
+<li><b>Contract</b>The 2014 agreement, as filed with the [[sec|SEC]].</li>
+<li><b>Rules as data</b>Eight rules in one file. Each carries its exact sentence.</li>
+<li><b>Search</b>Z3 looks for the route that takes the most.</li>
+<li><b>Proof</b>Shows no longer route can take a dollar more.</li>
+<li><b>Referee</b>Separate code replays each route and calls fouls.</li>
+</ol>
+<div class="two"><div>
+<h3>1. Turning a contract into rules</h3>
+<p>Each rule says who may give, who may receive, and how much. A test fails if a quoted sentence is not in the filed contract word for word, or if a number in a rule is missing from its own sentence. The program has no J.Crew logic in its code. A different contract needs a different file.</p>
+<h3>2. Searching</h3>
+<p>There are six companies and 144 possible moves between them at each step. Four steps make about 430 million orders, and the dollar amounts can be anything. Trying them one by one would not work, because the amounts are continuous.</p>
+<p>An [[smt solver|SMT solver]] works differently. It takes the rules as equations, asks which values satisfy all of them at once, and rules out whole families of routes in one go. It then pushes the amount taken as high as the rules allow.</p>
+<h3>3. Proving the limit</h3>
+<p>A search of four moves says nothing about a fifth. So the engine also gives a proof by [[induction]]. It starts with 16 statements about the books, such as “what left used up an allowance”. It drops every statement that a single legal move could make false. If the ones that survive force the total to stay at or below $250 million, then no route of any length can beat it.</p>
+</div><div>
+<h3>4. Checking the solver</h3>
+<p>The referee shares no code with the solver. It keeps a plain ledger in exact fractions and replays each route one move at a time. It also plays hundreds of random legal games against all 64 versions of the contract. None has ever beaten the proved limit.</p>
+<h3>5. Finding the repair</h3>
+<p>Six fixes can be combined in 64 ways, and each way was solved and proved. These are the results for one fix at a time, then for pairs worth seeing:</p>
+<figure><div class="bars" id="leaks"></div><figcaption>Dollars that can still leave, in millions. Crossing out clause (t) is the fix everyone remembers, and on its own it leaves $100 million. Only one pair of fixes reaches zero.</figcaption></figure>
+</div></div>
+<h3>Why the obvious ban fails</h3>
+<p>Banning gifts to an [[unrestricted subsidiary]] sounds right, and the engine still takes all $250 million. It uses a [[joint venture]], a company J.Crew only part-owns. That company was never bound by the contract, so it never had to be declared outside. Banning gifts to everyone outside is better but still leaks $100 million: give the brand to a company inside the contract first, then declare that company outside. You need both the wide ban and the [[required lenders|lenders’]] consent.</p>
+<p>The lenders’ real 2017 repair made four changes at once: it deleted clause (t), cut $150 million to $40 million, cut $100 million to $10 million, and required their consent before any company is declared outside. The engine says $10 million could still leave. By then the brand had already gone.</p>
+</div></section>
+
+<section class="band grey" id="others"><div class="in">
+<h2>The same sentence turns up in filings from 99 companies</h2>
+<div class="two"><div>
+<p>The second program searches the SEC’s public library, [[edgar|EDGAR]], for clause (t)’s wording. It downloads every match and reads the document itself, including whether the sentence is crossed out. It read 409 documents: 398 contain the live sentence, 7 show it struck out, and in 4 it could not be confirmed.</p>
+<p>It did not disappear after J.Crew. 233 of those filings, from 60 filers, came after the July 2017 repair.</p>
+<p><b>What this does not show.</b> The sentence alone does not make a contract unsafe. Another clause may close the gap, the loan may be repaid, and some filings are drafts or repeats. Some filers are sister companies, and the count includes J.Crew’s own parent. Treat it as a reading list.</p>
+</div><figure>
+<div class="cols" id="years" role="img" aria-label="Filings with the sentence by year, 2007 to 2026, peaking at 52 in 2021"></div><div class="yrs" id="yrs"></div>
+<figcaption>Filings per year that contain the live sentence. The grey bars run to 2016. The stronger ones start in 2017, when the J.Crew move became widely known. 2026 runs to 20 December.</figcaption></figure></div>
+<h3>Latest filing from each company</h3>
+<input type="search" id="find" placeholder="Filter by company" aria-label="Filter by company">
+<div class="box" tabindex="0" role="region" aria-label="Companies"><table><thead><tr><th>Company</th><th>Filed</th><th>Brand safeguard wording nearby</th></tr></thead><tbody id="firms"></tbody></table></div>
+<p class="small" style="margin-top:10px">“Yes” means the document mentions important intellectual property and an unrestricted subsidiary in the same clause. That is a flag to go and read it. It does not mean the safeguard works.</p>
+</div></section>
+
+<section class="band" id="world"><div class="in">
+<h2>Private loans have values, but no prices</h2>
+<ol class="flow" aria-label="How money and information move in private credit">
+<li><b>Savers</b>Pension funds, insurers and people buying shares.</li>
+<li><b>A lending fund</b>Here, a [[bdc|BDC]], run by a [[manager]] such as Ares or Golub.</li>
+<li><b>A company</b>Often one owned by a [[private equity]] firm.</li>
+<li><b>A filing</b>Every quarter the fund lists each loan and what it thinks it is worth.</li>
+<li><b>Trapdoor</b>Reads all the lists and compares them.</li>
+</ol>
+<div class="two"><div>
+<p>A share has a price because people trade it every second. In [[private credit]] a loan usually sits with the lender until it is repaid. Nobody trades it, so the lender has to estimate its value. That estimate is the [[mark]].</p>
+<p>Marks are quoted per 100 owed, and 100 is called [[par]]. A mark of 99 means “we expect to get nearly everything back”. A mark of 50 means “half of this may be gone”.</p>
+</div><div>
+<p>The lender has a reason to be slow with bad news. Marks add up to the fund’s [[nav|NAV]], and fees and reputation hang on that figure. So the useful moments are when two lenders hold debt of the same company and disagree.</p>
+<p>US law makes BDCs publish their full loan list in a [[schedule of investments]], tagged in [[xbrl|XBRL]] so a computer can read it. Very few people put those lists side by side. This project does.</p>
+</div></div>
+<h3>What that looks like: Pluralsight</h3>
+<figure><svg id="line" height="300" role="img" aria-label="Value of Pluralsight senior debt per 100 owed. Golub stays at 97 to 100 until March 2024 and falls to 50 in June 2024. Ares falls steadily from 100 to 85 and then to 48."></svg>
+<figcaption>What Ares and Golub each said Pluralsight’s [[senior debt]] was worth, per 100 owed. In December 2023 Golub said 99 and Ares said 89. Six months later both were near 50, and in August 2024 the lenders took the company over. This case was picked with hindsight. The study below asks whether it happens often enough to use.</figcaption></figure>
+</div></section>
+
+<section class="band grey" id="marks"><div class="in">
+<h2>The marks study: a strong pattern that did not survive testing</h2>
+<h3 style="margin-top:0">From messy filings to one clean table</h3>
+<ol class="flow" aria-label="Data pipeline">
+<li><b>Download</b>23 SEC data files. Each must match a stored [[hash]].</li>
+<li><b>Unpack</b>1.25 million holding rows from 199 funds.</li>
+<li><b>Check the sums</b>Do the loans add up to the fund’s own total?</li>
+<li><b>Match names</b>“Acme Holdings, LLC” and “Acme Buyer Inc.” may be one borrower.</li>
+<li><b>Compare</b>One price per borrower, per manager, per quarter.</li>
+</ol>
+<div class="two"><div>
+<h3>The hard parts</h3>
+<ul>
+<li><b>Sums.</b> Only 2,029 of 3,862 filing dates with a stated total pass the [[reconciliation]] check, 52.5%. The first loan table also counted some funds’ loans twice. The repaired one takes one filing that passes for each fund and date.</li>
+<li><b>Names.</b> Each lender spells a borrower its own way. The matcher strips legal words (LLC, Holdings, Buyer) and loan words ([[first lien]], revolver), then compares what is left.</li>
+<li><b>Who decides.</b> Several funds can share one manager, and they tend to agree. So the study compares managers. 170 of 199 were read out of the filings, and the rest inferred from fund names.</li>
+<li><b>Fake price falls.</b> Unused credit lines can look like loans worth 60 cents, and some funds list a joint venture’s loans beside their own. Rules remove both.</li>
+</ul>
+</div><div>
+<h3>The question</h3>
+<p>Take the lender with the <b>highest</b> mark on a borrower. If a rival marks the same debt 5 or more [[point|points]] lower, is the optimist more likely to cut its own mark within a year?</p>
+<p>Gaps that wide are rare. Across 6,128 borrower-quarters and 52 managers, the typical gap is 0.4 points, and 3.8% are 5 points or more.</p>
+<p>In old data the answer was yes, about <b>twice</b> as often (2.09 times). Then came harder checks.</p>
+</div></div>
+<figure style="margin-top:20px"><div id="cis"></div><figcaption>How many times as often the optimist cut its mark when a rival sat far below. The dot is the estimate, the line is its [[confidence interval]], and the dashed line at 1 means “no difference”. A line that crosses 1 could be nothing.</figcaption></figure>
+<div class="two" style="margin-top:22px"><div><h3>Why it fell apart</h3>
+<p>The lender with the higher mark is not special. Once you know the middle or the lowest mark on a loan, the disagreement adds nothing. A low mark anywhere is the warning.</p></div><div><h3>The test that decides</h3>
+<p>The pattern was then used to forecast [[out of sample]], on dates it had not seen. In 8 runs it never gave a reliable gain over simply looking at the lender’s own mark. So this project does not claim that disagreement is a signal.</p></div></div>
+</div></section>
+
+<section class="band" id="forecast"><div class="in">
+<h2>Forecasts: two weak signals, about to face a public test</h2>
+<div class="two"><div>
+<h3 style="margin-top:0">Which loans get cut next?</h3>
+<p>Take every loan marked 95 or higher. Will it suffer a [[markdown]] within three months? That is 125,873 cases and 1,502 cuts. History is replayed in order, which is called [[walk-forward]] testing.</p>
+<p>The simple model uses only the loan’s own price. The full model is a [[logistic regression]] that adds the interest [[spread]], whether interest is [[pik|paid in kind]], the last price change, value against cost, and the fund’s past record.</p>
+<p>The full model ranks loans better: [[auc|AUC]] 0.730 against 0.668. But its probabilities are no better. The gain in [[log loss]] was 0.0006, with a range from −0.0002 to 0.0014, so it could be zero. <b>The simple model stays.</b></p>
+<p>Both missed early 2026, when software loans were hit. 2.8% of loans were cut, against about 0.8% forecast. Adding public market data seemed to help, but all of the gain came from that one quarter, so it was not adopted.</p>
+</div><div>
+<h3 style="margin-top:0">What do shareholders believe?</h3>
+<p>Some lending funds trade on the stock market. If the share costs less than the fund’s [[nav|NAV]], buyers doubt the marks. From that gap you can work out the [[implied loss]].</p>
+<figure><div class="bars" id="implied"></div><figcaption>Loss on the loan book, 30 September 2026, middle fund. 39 listed funds, 34 for the model. The typical fund’s shares traded 29% below NAV. The implied figure is a ceiling: fees and fear also push a share price down.</figcaption></figure>
+</div></div>
+<div class="two"><div><h3>Is a big discount a bargain?</h3>
+<p>No. Buying the funds whose [[discount to nav|discount]] looked too deep, and betting against the rest, lost 2.4% a quarter after costs (range −4.8% to +0.1%). 27 funds, 10 quarters.</p></div>
+<div><h3>Is it a warning?</h3>
+<p>Yes, with a catch. Funds with deeper discounts later cut their NAV by more: [[rank correlation]] −0.38, range −0.57 to −0.19, and the same direction on all 10 dates. The catch is that a fund’s own recent cuts predict the next one about as well.</p></div></div>
+<h3>The public test, called F1</h3>
+<p>Anyone can find patterns in the past. The honest test is to publish a forecast first. F1’s rules are registered, and the code enforces them:</p>
+<ol class="flow" aria-label="How a frozen forecast works">
+<li><b>Register</b>Rules and code get a [[hash]] in a public [[hash chain]].</li>
+<li><b>Freeze</b>A probability for each loan and a rank for each fund, saved and never rewritten.</li>
+<li><b>Publish</b>Within 31 days of the close of the quarter being forecast.</li>
+<li><b>Score once</b>When the next filings arrive. A changed file is refused.</li>
+<li><b>Decide</b>After four quarters, under rules fixed today.</li>
+</ol>
+<p>The full model replaces the simple one only if its pooled gain is clearly above zero <b>and</b> it wins at least three quarters. The discount counts as a warning only if a [[permutation test]] gives less than a 5% chance of luck. If fewer than three forecasts are published in time, there is no decision. A trial run on the September 2026 loans produced 14,519 forecasts from 136 funds.</p>
+</div></section>
+
+<section class="band grey" id="built"><div class="in">
+<h2>How it is built</h2>
+<div class="two"><div>
+<h3 style="margin-top:0">What it uses, and why</h3>
+<table class="stack"><thead><tr><th>Tool</th><th>Job here</th></tr></thead><tbody>
+<tr><td>Python 3.11+</td><td>All of the analysis code. About 3,500 lines for the study and forecasts, 700 for the engine.</td></tr>
+<tr><td>Z3</td><td>The [[smt solver|SMT solver]] that searches the contract and proves the limit.</td></tr>
+<tr><td>Polars</td><td>Fast tables, for the 1.25 million rows.</td></tr>
+<tr><td>NumPy</td><td>The statistics. The regression and the [[bootstrap]] are written out by hand, with no machine-learning library.</td></tr>
+<tr><td>YAML files</td><td>The contract rules and the test rules, readable without knowing Python.</td></tr>
+<tr><td>SHA-256</td><td>Fingerprints for input files, forecasts and registered code.</td></tr>
+<tr><td>pytest</td><td>116 automatic tests: 83 for the study and forecasts, 33 for the engine.</td></tr>
+<tr><td>GitHub Pages</td><td>The public explorer of 330 borrowers and 41 managers.</td></tr>
+</tbody></table>
+<h3>Where the data comes from</h3>
+<p>All of it is free and public, so anyone can rebuild and share the results. Loan lists come from the SEC’s BDC data sets. Contracts come from EDGAR. Share prices are the ones funds report in their own [[10-Q|10-Q and 10-K]] reports; they matched the market close within 0.5% in 537 of 542 checks. [[etf|ETF]] returns come from those funds’ own SEC forms.</p>
+</div><div>
+<h3 style="margin-top:0">How it avoids fooling itself</h3>
+<ul>
+<li><b>No peeking.</b> A forecast for a date uses only loans whose outcome was already known by then.</li>
+<li><b>Beat the dumb answer.</b> A model is compared with the loan’s own price, because beating a coin flip is easy.</li>
+<li><b>Whole borrowers.</b> The same company sits in many funds, so uncertainty is measured by redrawing whole borrowers.</li>
+<li><b>Rules first.</b> [[pre-registration|Registered]] tests lock the rules and the exact code. Changing one character is a new test.</li>
+<li><b>Failures stay in.</b> Every idea that broke is reported with its numbers.</li>
+<li><b>Tests that can fail.</b> The engine and the new forecast code were broken on purpose, 12 ways, to see whether a test noticed. One break got past, and a test was added for it.</li>
+</ul>
+</div></div>
+<h3>Every part of the code</h3>
+<table class="stack"><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody id="code"></tbody></table>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What it cannot claim</h2>
+<div class="two"><div>
+<h3 style="margin-top:0">The contract engine</h3>
+<ul>
+<li><b>One assumption may make the limit too low.</b> J.Crew’s [[available amount]] is not published, so the engine uses zero. Each extra dollar would let one more dollar leave. With $25 million it finds $275 million.</li>
+<li><b>An open question.</b> Declaring a company outside needs a [[leverage ratio]] of 6.0 or less. J.Crew’s reported [[ebitda|EBITDA]] gives about 7.5, but the contract allows upward adjustments, and J.Crew said it complied. The answer does not depend on this: the part-owned route needs no declaration and still takes $250 million. J.Crew’s own kind of route does depend on it.</li>
+<li><b>It models part of the contract.</b> It covers the rules that move property, from one 2014 agreement. It leaves out the rule on deals with affiliates, which J.Crew would also have had to satisfy, and what a court might say.</li>
+<li><b>Legal is not the same as right.</b> It shows what the modelled text permits. It is not legal advice.</li>
+</ul>
+</div><div>
+<h3 style="margin-top:0">The study and forecasts</h3>
+<ul>
+<li><b>Marks predict marks.</b> A cut is a lender’s later opinion. It is not a loss anyone has taken.</li>
+<li><b>Name matching was not checked by a person.</b> An AI reviewed 44 wide gaps: 42 were the same company, 1 was not, 1 was unclear.</li>
+<li><b>The first registered test, M1, is weak.</b> A data fault found later removes most of its sample, and its claim that no outcome had been seen was not fully accurate. It stays as registered, with the errors listed.</li>
+<li><b>Few dates.</b> Twelve quarters for loans and ten for funds, with one real shock. The ranges are probably too narrow.</li>
+<li><b>Dates are self-reported.</b> Git lets an author set commit times. F1 will rely on public upload times.</li>
+<li><b>Some funds do not add up.</b> Eight listed funds’ loans still miss their balance sheet by more than 3%, unexplained.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="band grey" id="status"><div class="in">
+<h2>What is done and what is left</h2>
+<table class="stack"><thead><tr><th>Piece</th><th>State on 20 December 2026</th></tr></thead><tbody>
+<tr><td>Marks study and explorer</td><td>Finished and public on GitHub.</td></tr>
+<tr><td>Contract engine</td><td>Finished and public on <a href="https://github.com/IshanGite/trapdoor-engine">GitHub</a>: solver, proof, referee, repairs, 33 tests.</td></tr>
+<tr><td>Filing search</td><td>Finished: 409 documents read.</td></tr>
+<tr><td>F1 rules and code</td><td>Registered and public since 20 December 2026. They cannot change now.</td></tr>
+<tr><td>First public forecast</td><td>Must be out by 31 January 2027.</td></tr>
+<tr><td>F1 verdict</td><td>After the fourth quarter is scored, around the end of 2027.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="glossary"><div class="in">
+<h2>Every term, in plain words</h2>
+<input type="search" id="gfind" placeholder="Search the glossary" aria-label="Search the glossary">
+<dl class="g" id="gl">__GLOSSARY__</dl>
+<h3>Sources</h3>
+<p class="small"><a href="https://www.sec.gov/Archives/edgar/data/1051251/000156459014000667/jcg-ex10_201403057.htm">J.Crew’s 2014 loan agreement</a> · <a href="https://www.torys.com/our-latest-thinking/publications/2019/05/the-j-crew-trap-door-and-its-implications-for-the-future-of-leveraged-finance">Torys on the J.Crew trapdoor</a> · <a href="https://www.sec.gov/data-research/sec-markets-data/bdc-data-sets">SEC BDC data sets</a> · <a href="https://www.bloomberg.com/news/articles/2024-08-22/blue-owl-led-private-debt-group-takes-ownership-of-pluralsight">Bloomberg on Pluralsight</a> · <a href="https://github.com/IshanGite/trapdoor-marks">Project code</a> · <a href="https://ishangite.github.io/trapdoor-marks/">Public explorer</a></p>
+</div></section>
+
+<aside id="def" role="status" hidden><b id="dt"></b><p id="dd"></p><button type="button" id="dx">Close</button></aside>
+
+<script>
+{
+const D=__DATA__;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CO={brand_owner:['Brand owner',0],guarantor_2:['Sister company',0],overseas_1:['Overseas company A',1],overseas_2:['Overseas company B',1],part_owned:['Part-owned company',2],owners:['Shareholders',2]};
+const ZN=[['Backs the loan','Lenders can take what is here'],['Bound, but does not back the loan','Follows the contract; not collateral'],['Out of reach','The contract does not apply']];
+const nm=k=>/^overseas/.test(k)?CO[k][0].replace('O','o'):'the '+CO[k][0].toLowerCase(),cap=s=>s[0].toUpperCase()+s.slice(1);
+const money=m=>m?'$'+m+' million':'Nothing';
+let mask=0,step=0;
+
+function state(route,n){
+  const hold={},side={},told={};for(const k in CO){hold[k]=0;side[k]=CO[k][1]}hold.brand_owner=D.brand;
+  route.slice(0,n).forEach(([r,a,b,m])=>{if(!a){side[b]=2;told[b]=1}else{hold[a]-=m;hold[b]+=m}});
+  return{hold,side,told};
+}
+function sentence([r,a,b,m]){
+  if(!a)return `<b>Declare ${nm(b)} outside the contract.</b>`;
+  return `<b>${cap(nm(a))} gives $${m} million of the brand to ${nm(b)}.</b>`;
+}
+function draw(){
+  const[taken,route]=D.table[mask],s=state(route,step);
+  $('#map').innerHTML=ZN.map((z,i)=>`<div class="zone${i==2?' gone':''}"><header><h3>${z[0]}</h3><p class="small">${z[1]}</p></header>${Object.keys(CO).filter(k=>s.side[k]==i).map(k=>`<div class="co${s.hold[k]?'':' none'}" data-c="${k}">${CO[k][0]}${s.told[k]?'<i>declared outside</i>':''}${s.hold[k]?`<b>$${s.hold[k]}m of brand</b>`:''}</div>`).join('')}</div>`).join('')+'<svg id="wires" aria-hidden="true"></svg><svg id="tags" aria-hidden="true"></svg>';
+  $('#steps').innerHTML=route.length?`<li><button type="button" id="s0" ${step==0?'aria-current="step"':''}>Start. The whole brand, $${D.brand} million, sits with the brand owner.</button></li>`+route.map((m,i)=>{const r=D.rules[m[0]],say=r.say.replace(...(m[0]=='7.02(n)'&&mask&bit('cut_100')?['Another $100 million','Your fix cut this allowance from $100 million, so $10 million']:m[0]=='7.02(c)(iv)'&&mask&bit('cut_150')?['Up to $150 million','Your fix cut this allowance from $150 million, so up to $40 million']:['','']));return`<li><button type="button" id="s${i+1}" ${step==i+1?'aria-current="step"':''}>${i+1}. ${sentence(m)} ${esc(say)} <span>Section ${esc(m[0])}, page ${r.page}.</span></button></li>`}).join('')+`<li><a href="${D.url}">Read the contract at the SEC</a></li>`:'<li>The engine finds no move that gets any of the brand out, and proves that none exists under the rules it models.</li>';
+  $('#amt').textContent=money(taken);
+  const n=[...Array(D.fixes.length).keys()].filter(i=>mask>>i&1).length;
+  $('#say').textContent=!taken?'can leave. Every route is closed, for any number of moves.':!n?'can leave, under the contract as signed.':`can still leave, after ${n} fix${n>1?'es':''}.`;
+  D.fixes.forEach((f,i)=>{$('#f-'+f[0]).checked=!!(mask>>i&1)});
+  for(const[id,m]of Object.entries(PRE))$(id).setAttribute('aria-pressed',String(mask==m));
+  wires();
+}
+function wires(){
+  const svg=$('#wires');if(!svg)return;let tags='';const Z=[...document.querySelectorAll('.zone')].map(z=>z.getBoundingClientRect()),tall=Z[1].top>Z[0].bottom,zi=k=>[...document.querySelectorAll('.zone')].findIndex(z=>z.querySelector(`[data-c="${k}"]`));const M=$('#map').getBoundingClientRect(),route=D.table[mask][1].slice(0,step),seen={};
+  const box=k=>{const r=document.querySelector(`[data-c="${k}"]`).getBoundingClientRect();return{x:r.left-M.left,y:r.top-M.top,w:r.width,h:r.height,cx:r.left-M.left+r.width/2,cy:r.top-M.top+r.height/2}};
+  const edge=(b,tx,ty)=>{const dx=tx-b.cx,dy=ty-b.cy,k=Math.min(dx?b.w/2/Math.abs(dx):9e9,dy?b.h/2/Math.abs(dy):9e9);return[b.cx+dx*k,b.cy+dy*k]};
+  let h='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  route.forEach(([r,a,b,m],i)=>{if(!a)return;const A=box(a),B=box(b),key=a+b,same=route.filter(x=>x[1]==a&&x[2]==b).length,j=seen[key]=(seen[key]??-1)+1,off=(j-(same-1)/2)*(tall?56:30);
+    let[x1,y1]=edge(A,B.cx,B.cy),[x2,y2]=edge(B,A.cx,A.cy);const L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L*off,ny=(x2-x1)/L*off;
+    x1+=nx;x2+=nx;y1+=ny;y2+=ny;let f=.5;const za=zi(a),zb=zi(b),now=i==step-1;if(za!=zb){const g=zb>za?za:za-1,c=tall?(Z[g].bottom+Z[g+1].top)/2-M.top:(Z[g].right+Z[g+1].left)/2-M.left;f=tall?(c-y1)/(y2-y1):(c-x1)/(x2-x1)}const mx=x1+(x2-x1)*f,my=y1+(y2-y1)*f;
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="${now?3:1.5}" marker-end="url(#ah)"/>`;tags+=`<rect x="${mx-25}" y="${my-11}" width="50" height="22" rx="4" fill="var(--bg)" stroke="var(--ink)"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$${m}m</text>`});
+  svg.innerHTML=h;$('#tags').innerHTML=tags;
+}
+const set=m=>{mask=m;step=D.table[m][1].length;draw()};
+const bit=id=>1<<D.fixes.findIndex(f=>f[0]==id);
+const PRE={'#p-none':0,'#p-real':D.fixes.reduce((a,f,i)=>a|(f[2]?1<<i:0),0),'#p-best':bit('consent')|bit('ban_anyone')};
+$('#fixes').innerHTML=D.fixes.map(f=>`<label class="fix"><input type="checkbox" id="f-${f[0]}"><span>${esc(f[1])}</span></label>`).join('');
+$('#fixes').addEventListener('change',()=>set(D.fixes.reduce((a,f,i)=>a|($('#f-'+f[0]).checked?1<<i:0),0)));
+for(const[id,m]of Object.entries(PRE))$(id).onclick=()=>set(m);
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;step=+b.id.slice(1);draw();$('#'+b.id).focus({preventScroll:true})});
+set(0);
+const roMap=new ResizeObserver(wires);roMap.observe($('#map'));
+document.fonts?.ready.then(wires);
+
+const name={};D.fixes.forEach(f=>name[f[0]]=f[1]);
+const val=ids=>D.table[ids.reduce((a,i)=>a|bit(i),0)][0];
+const leak=[['As signed',[]],['Cross out clause (t)',['strike_t']],['Cut $150m to $40m',['cut_150']],['Cut $100m to $10m',['cut_100']],['Lenders’ consent to declare outside',['consent']],['Ban gifts to declared-outside companies',['ban_unrestricted']],['Ban gifts to anyone not bound',['ban_anyone']],['Cross out (t) + cut $100m',['strike_t','cut_100']],['The lenders’ real 2017 changes',D.fixes.filter(f=>f[2]).map(f=>f[0])],['Consent + ban gifts to anyone not bound',['consent','ban_anyone']]];
+$('#leaks').innerHTML=leak.map(([t,i])=>{const v=val(i);return`<div class="bar${i.length?'':' mute'}"><span>${t}</span><span><u style="width:${v/250*78}%"></u>${v}</span></div>`}).join('');
+$('#implied').innerHTML=[['The funds’ own marks, against cost',3.0],['The model’s forecast for the next year',.9],['What the share price implies',13.3]].map(([t,v])=>`<div class="bar"><span>${t}</span><span><u style="width:${v/13.3*75}%"></u>${v.toFixed(1)}%</span></div>`).join('');
+const mx=Math.max(...D.years.map(y=>y[1]));
+$('#years').innerHTML=D.years.map(([y,n])=>`<div class="${y<'2017'?'pre':''}" style="height:${n/mx*86}%" title="${y}: ${n}"><small>${n}</small></div>`).join('');
+$('#yrs').innerHTML=D.years.map(([y],i)=>`<span>${i%3==0||y=='2026'&&0?'’'+y.slice(2):''}</span>`).join('');
+$('#cis').innerHTML=[['First result',2.09,1.26,3.46],['After repairing the input data',1.92,1.22,2.78],['Only 2024 onwards',1.48,.72,2.69],['Same starting middle mark',1.25,.73,2.05],['Same starting lowest mark',.96,.56,1.64],['If every unresolved case went against it',.84,.51,1.2]].map(([t,v,a,b])=>`<div class="ci"><span>${t}</span><span class="track"><em></em><s style="left:${a/4*100}%;width:${(b-a)/4*100}%"></s><q style="left:${v/4*100}%"></q></span><b>${v}×</b></div>`).join('');
+function firms(){const q=$('#find').value.trim().toLowerCase();$('#firms').innerHTML=D.firms.filter(f=>f[0].toLowerCase().includes(q)).map(f=>`<tr><td><a href="${esc(f[3])}">${esc(f[0])}</a></td><td style="white-space:nowrap">${f[1]}</td><td>${f[2]}</td></tr>`).join('')||'<tr><td colspan="3">No company matches.</td></tr>'}
+$('#find').oninput=firms;firms();
+$('#code').innerHTML=[
+['Engine: contract.py','Loads the rules, applies fixes, and finds the page each quote is on.'],['Engine: solve.py','The search, the proof and the smallest repair.'],['Engine: referee.py','Replays routes in plain arithmetic, and plays random games.'],['Engine: attack.py','Solves all 64 repairs and 4 what-if cases, and saves the results.'],['Engine: edgar.py','Finds and reads other filings with the same sentence.'],
+['Study: sources, ingest','Find the SEC files, download them, and check each fingerprint.'],['Study: panel, quality','Turn raw tags into one row per loan, and test that each filing adds up.'],['Study: loans, match','Build the clean loan table and link the same borrower across lenders.'],['Study: advisers','Reads who manages each fund from its own filing.'],['Study: research','The main test: does a wide gap come before a cut?'],['Study: leadlag, repair','Repaired inputs, harder checks, and the test on unseen dates.'],['Study: audit, cli','Checks on the name matching, and the commands that run everything.'],
+['Forecast: positions','Follows each loan through time and records whether it was cut, held, repaid or lost from view.'],['Forecast: model','The models and their scores.'],['Forecast: nowcast, nport','The public-market version, and the ETF returns it uses.'],['Forecast: secprice, funds','Share prices, payouts and balance sheets from the funds’ filings.'],['Forecast: implied, gap, holdings, live','The loss a share price implies, set beside the model’s forecast.'],['Forecast: relval, navlead','The bargain test and the warning test.'],['Forecast: freeze, score','Save a forecast that cannot be rewritten, then score it once and decide.'],['Forecast: explorer','Data for the public website.'],
+['Shared: prereg, sec','The registry of locked tests, and a polite downloader for the SEC.']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const G=[[ 'Golub',[100,100,99,100,99,99,97,50]],['Ares',[100,97.9,97.9,97,94,89,84.9,48]]],Q=['Sep 2022','Dec','Mar 2023','Jun','Sep','Dec','Mar 2024','Jun'];
+function line(){
+  const s=$('#line'),W=s.clientWidth||600,H=300,l=34,r=80,t=14,b=32,x=i=>l+(W-l-r)*i/7,y=v=>t+(H-t-b)*(105-v)/65;
+  let h='';for(const v of[40,60,80,100])h+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+5}" font-size="13" fill="var(--soft)">${v}</text>`;
+  Q.forEach((q,i)=>{if(W<=640){if(i%7&&i!=3)return;q=['Sep 2022',,,'Jun 2023',,,,'Jun 2024'][i]}h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--soft)">${q}</text>`});
+  G.forEach(([n,v],k)=>{const c=k?'var(--soft)':'var(--ink)';h+=`<path d="M${v.map((p,i)=>x(i)+' '+y(p)).join('L')}" fill="none" stroke="${c}" stroke-width="2.5" ${k?'stroke-dasharray="7 4"':''}/>`+v.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p)}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"><title>${n}, ${Q[i]}: ${p}</title></circle>`).join('');
+    h+=`<text x="${x(7)+12}" y="${y(v[7])+(k?14:-3)}" font-size="14" font-weight="700" fill="var(--ink)">${n} ${v[7]}</text>`});
+  h+=`<text x="${x(5)}" y="${y(99)-10}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">99</text><text x="${x(5)}" y="${y(89)+24}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">89</text>`;
+  s.innerHTML=h;
+}
+$('#line').style.cssText='width:100%;display:block';line();const roLine=new ResizeObserver(line);roLine.observe($('#line'));
+
+document.addEventListener('click',e=>{const a=e.target.closest('a.t');if(!a)return;const d=document.getElementById(a.hash.slice(1));if(!d)return;e.preventDefault();$('#dt').textContent=d.querySelector('dt').textContent;$('#dd').textContent=d.querySelector('dd').textContent;$('#def').hidden=false});
+$('#dx').onclick=()=>{$('#def').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#def').hidden=true});
+$('#gfind').oninput=e=>{const q=e.target.value.trim().toLowerCase();for(const d of $('#gl').children)d.hidden=!d.textContent.toLowerCase().includes(q)};
+addEventListener('claude:export',e=>e.detail.setRows('#firms',D.firms.map(f=>({Company:f[0],Filed:f[1],'Brand safeguard wording nearby':f[2],Link:f[3]}))));
+}
+</script>
+</body>
+</html>

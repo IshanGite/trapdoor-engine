@@ -1,0 +1,22 @@
+[project]
+name = "trapdoor-engine"
+version = "0.1.0"
+description = "Finds the most that can legally leave a loan contract, proves it, and finds the fix"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+dependencies = ["z3-solver>=4.13", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["trapdoor_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

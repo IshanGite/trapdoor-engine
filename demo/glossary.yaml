@@ -1,0 +1,63 @@
+# Every finance, legal and statistics term on the page, in plain words.
+loan agreement: {is: "The contract between a borrower and its lenders. For a large company it runs to hundreds of pages and says what the borrower may and may not do until the money is repaid."}
+term loan: {is: "A loan of a fixed amount that is repaid by a set date. J.Crew's was $1.567 billion."}
+collateral: {is: "Property the lenders can take if the loan is not repaid. With a house loan it is the house. Here it included the J.Crew brand."}
+lien: {is: "The legal claim that ties collateral to a loan. If the lien is released, the lenders can no longer take that property."}
+covenant: {is: "A promise in a loan agreement, such as not selling the brand or not borrowing more than a set amount."}
+basket: {is: "An exception to a covenant with a dollar limit. A rule may say 'no gifts to other companies' and then allow up to $100 million of them. That $100 million is the basket."}
+guarantor: {is: "A company in the group that promises to repay the loan if the borrower cannot. What it owns is collateral."}
+subsidiary: {is: "A company that another company controls, usually by owning more than half of it."}
+restricted subsidiary: {is: "A company in the borrower's group that must follow the loan agreement."}
+unrestricted subsidiary: {is: "A company the borrower still owns but has declared to be outside the loan agreement. The lenders' rules no longer apply to it."}
+joint venture: {is: "Here, a company the borrower owns a piece of but does not control. The loan agreement never bound it in the first place."}
+investment: {is: "In a loan agreement this word covers almost any way of putting value into another company, including giving it a brand."}
+fair market value: {is: "What a willing buyer would pay a willing seller."}
+leverage ratio: {is: "Debt divided by yearly profit before interest, tax and write-offs. A company with $600 in debt and $100 in such profit has a ratio of 6."}
+ebitda: {name: EBITDA, is: "Earnings before interest, taxes, depreciation and amortisation: a rough figure for the cash a business makes each year. Loan agreements often let the borrower add items back to make it larger."}
+available amount: {is: "An extra allowance that grows as the company earns money. J.Crew does not publish its figure, so the engine assumes zero."}
+required lenders: {is: "Lenders holding more than half of the loan. Their agreement is needed to change most rules."}
+amendment: {is: "An agreed change to a contract that has already been signed."}
+blocker: {name: J.Crew blocker, is: "A clause added to loan agreements after 2016 to stop a borrower moving its brands and patents out of the lenders' reach."}
+private equity: {is: "Firms that buy whole companies, usually with a lot of borrowed money, and aim to sell them for more later."}
+leveraged buyout: {is: "Buying a company mostly with borrowed money, where the company itself then owes the debt. TPG and Leonard Green bought J.Crew this way in 2011."}
+bankruptcy: {is: "A court process for a company that cannot pay its debts. Lenders with collateral are first in line."}
+private credit: {is: "Loans made directly to companies by funds instead of by banks, and not traded on any exchange. So there is no public price."}
+bdc: {name: BDC (business development company), is: "A US fund that lends to mid-sized companies and must publish every loan it holds, with a value, each quarter. That rule is what makes this project possible."}
+manager: {name: Manager or adviser, is: "The firm that runs a fund and decides what its loans are worth. Ares and Golub are managers. One manager can run several funds."}
+mark: {is: "The value a lender gives a loan on its own books. Nobody traded it. The lender estimated it."}
+markdown: {is: "Cutting a mark. In this project: a loan's value falls by 5 points or more, and by 3 points or more against what it cost."}
+par: {is: "The full amount owed, written as 100. A loan marked at 89 is thought to be worth 89 cents for each dollar owed."}
+point: {is: "One hundredth of the amount owed. A fall from 99 to 50 is 49 points."}
+senior debt: {is: "Debt that is repaid before other debts if the company fails."}
+first lien: {is: "The first claim on the collateral. A second lien is paid only after it."}
+spread: {is: "The interest a borrower pays above a standard market rate. Riskier borrowers pay a larger spread."}
+pik: {name: PIK (payment in kind), is: "Interest added to the debt instead of being paid in cash. It can be a sign that a borrower is short of money."}
+non-accrual: {is: "A loan on which the lender has stopped counting interest as income, because it doubts it will be paid."}
+nav: {name: NAV (net asset value), is: "What a fund says it is worth after its debts: the value of its loans minus what it owes. It is often given per share."}
+discount to nav: {name: Discount to NAV, is: "How far a fund's share price sits below its NAV per share. If NAV is $10 and the share costs $7, the discount is 30%. It suggests buyers do not believe the marks."}
+implied loss: {is: "The loss on a fund's loans that would make its low share price fair, if loan losses were the only reason for it."}
+distribution: {is: "Cash a fund pays its shareholders, like a dividend."}
+total return: {is: "The gain or loss from holding something, counting both the price change and the cash paid out."}
+long-short: {name: Long-short test, is: "Buy one group, bet against another, and measure the gap. It removes moves that hit both groups alike."}
+etf: {name: ETF, is: "A fund that tracks a market index and trades like a share."}
+clo: {name: CLO, is: "A pool of many loans cut into slices and sold to investors. It is a security, not a loan to one company, so it is left out here."}
+sec: {name: SEC, is: "The US Securities and Exchange Commission, the regulator that public companies and funds must report to."}
+edgar: {name: EDGAR, is: "The SEC's free public library of filings. Every figure and contract in this project comes from it or links to it."}
+"10-Q": {name: 10-Q and 10-K, is: "The reports US companies file every quarter (10-Q) and every year (10-K)."}
+xbrl: {name: XBRL, is: "A format that tags each number in a filing so that a computer can read it."}
+schedule of investments: {is: "The table in a fund's report that lists each loan it holds, with the amount owed, the cost and the value."}
+reconciliation: {is: "Checking that the parts add up to the reported total. If a fund's loans do not add up to its balance sheet, something was read wrongly."}
+smt solver: {name: SMT solver, is: "A program that takes a list of logical and arithmetic rules and either finds values that satisfy all of them or shows that none exist. This project uses Z3, made by Microsoft Research."}
+induction: {is: "A way to prove something for any number of steps. Show it is true at the start, then show that no single step can break it."}
+confidence interval: {name: 95% confidence interval, is: "The range the true figure plausibly sits in, given how much data there is. If a ratio's range includes 1, the effect may be nothing."}
+bootstrap: {is: "Measuring uncertainty by redrawing the data at random thousands of times and seeing how much the answer moves."}
+auc: {name: AUC, is: "The chance that a model ranks a loan that went bad above one that did not. 0.5 is a coin flip and 1.0 is perfect."}
+log loss: {is: "A score for forecasts given as probabilities. It punishes being confident and wrong. Lower is better."}
+logistic regression: {is: "A standard, simple model that turns a few inputs into a probability between 0 and 1."}
+rank correlation: {is: "How well two orderings agree, from -1 (opposite) to +1 (the same), with 0 for no link."}
+out of sample: {is: "Tested on data that was not used to find the pattern. Many patterns fail here."}
+walk-forward: {is: "Replaying history in order. Each forecast uses only what was known on that date."}
+pre-registration: {is: "Writing down and publishing a test's rules before seeing the result, so they cannot be bent afterwards."}
+permutation test: {is: "Shuffling the data at random many times to see how often chance alone does as well as the real result."}
+hash: {name: Hash (SHA-256), is: "A short fingerprint of a file. Change one character of the file and the fingerprint changes completely."}
+hash chain: {is: "A list in which each entry includes the fingerprint of the one before, so an old entry cannot be changed without it showing."}

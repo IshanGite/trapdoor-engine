@@ -1,0 +1,122 @@
+# J.Crew's 2014 term loan, the parts that decide where the brand can go.
+# Every rule carries the sentence it comes from. tests/test_contract.py fails if a quote is not in the
+# filed contract word for word, or if a number below is not in its own quote.
+id: jcrew-2014
+title: Amended and Restated Credit Agreement, J. Crew Group, Inc., 5 March 2014
+loan: 1567000000
+source:
+  text: sources/jcrew-2014-credit-agreement.txt
+  url: https://www.sec.gov/Archives/edgar/data/1051251/000156459014000667/jcg-ex10_201403057.htm
+  html_sha256: bca3362ae8e63aa1e304be10194a47dd6f267bcfb5fef2bed66e31f3b24c2534
+
+# The company's own published figures. Nothing here comes from what J.Crew later did with the brand.
+facts:
+  total_assets: {value: 1499306000, from: "Form 10-Q for 29 October 2016, balance sheet"}
+  available_amount: {value: 0, from: "ASSUMPTION. J.Crew does not publish this figure. Each extra dollar adds at most one dollar to the result."}
+  leverage_test_met: {value: true, from: "ASSUMPTION. J.Crew says it complied with the loan. See README, 'The open question'."}
+
+# guarantor     on the hook for the loan; its assets are the lenders' collateral
+# nonguarantor  owned by J.Crew and bound by the contract, but its assets are not collateral
+# outside       an "Unrestricted Subsidiary": still owned by J.Crew, not bound by the contract at all
+# partowned     a company J.Crew owns less than half of: never a "Subsidiary", so never bound
+# owners        J.Crew's shareholders
+companies:
+  - {id: brand_owner, side: guarantor, name: The company that owns the brand}
+  - {id: guarantor_2, side: guarantor, name: Another company behind the loan}
+  - {id: overseas_1, side: nonguarantor, name: A new overseas company}
+  - {id: overseas_2, side: nonguarantor, name: An empty new company}
+  - {id: part_owned, side: partowned, name: A company J.Crew only part-owns}
+  - {id: owners, side: owners, name: The shareholders}
+
+transfers:
+  - id: 7.02(c)(i)
+    from: [guarantor]
+    to: [guarantor]
+    plain: Companies behind the loan may hand things to each other freely.
+    quote: "the Borrower or any Restricted Subsidiary that is a Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party"
+  - id: 7.02(c)(ii)
+    from: [nonguarantor]
+    to: [nonguarantor]
+    plain: Companies not behind the loan may hand things to each other freely.
+    quote: "(ii) by any Non-Loan Party in any other Non-Loan Party that is a Restricted Subsidiary"
+  - id: 7.02(c)(iii)
+    from: [nonguarantor]
+    to: [guarantor]
+    returns: true
+    plain: Anything may be handed back to the companies behind the loan. That frees up the allowance it used.
+    quote: "(iii) by any Non-Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party"
+  - id: 7.02(c)(iv)
+    from: [guarantor]
+    to: [nonguarantor]
+    cap: {floor: 150000000, percent_of_assets: 4.00, available_amount: true}
+    plain: Up to $150 million may go to a company that is not behind the loan.
+    quote: "(B) the aggregate amount of Investments made pursuant to this clause (iv) shall not exceed at any time outstanding the sum of (x) the greater of $150,000,000 and 4.00% of Total Assets and (y) the Available Amount (if positive) at such time"
+  - id: 7.02(n)
+    from: [guarantor, nonguarantor]
+    to: [guarantor, nonguarantor, outside, partowned]
+    cap: {floor: 100000000, percent_of_assets: 3.25, available_amount: true}
+    plain: Another $100 million may go to anyone, for any reason.
+    quote: "(n) other Investments that do not exceed in the aggregate at any time outstanding the sum of (i) the greater of $100,000,000 and 3.25% of Total Assets"
+    also: ["any Person in whom the Borrower or any of the Restricted Subsidiaries beneficially owns any Equity Interest that is not a Restricted Subsidiary"]
+  - id: 7.02(t)
+    from: [nonguarantor]
+    to: [guarantor, nonguarantor, outside, partowned]
+    funded_by: ["7.02(c)(iv)", "7.02(n)"]
+    plain: A company that is not behind the loan may pass on whatever it was given, to anyone, with no limit.
+    quote: "(t) Investments made by any Restricted Subsidiary that is not a Loan Party to the extent such Investments are financed with the proceeds received by such Restricted Subsidiary from an Investment in such Restricted Subsidiary made pursuant to Sections 7.02(c)(iv), (i)(B) or (n)"
+  - id: 7.06(k)
+    from: [guarantor]
+    to: [owners]
+    cap: {percent_of_assets: 2.50, less: 92291150, available_amount: true, leverage_for_available: true}
+    plain: Shareholders may be paid only out of asset growth, and J.Crew had shrunk, so this allowance was zero.
+    quote: "the sum of (i) the amount by which 2.50% of Total Assets (determined at the time of such Restricted Payment) exceeds the Total Asset Percentage Amount"
+    also: ["“Total Asset Percentage Amount” means $92,291,150."]
+
+designation:
+  id: "6.14"
+  charged_to: 7.02(n)
+  needs_leverage_test: true
+  plain: J.Crew's own board may declare one of its companies to be outside the contract.
+  quote: "The board of directors of the Borrower may at any time designate any Restricted Subsidiary as an Unrestricted Subsidiary"
+  also:
+    - "The designation of any Subsidiary as an Unrestricted Subsidiary shall constitute an Investment by the Borrower therein at the date of designation in an amount equal to the fair market value"
+    - "the Total Leverage Ratio for the Test Period immediately preceding such designation for which financial statements have been delivered pursuant to Section 6.01 is less than or equal to 6.0 to 1.0"
+
+# Clauses that let the moves above happen free of the lenders' claim. Quoted, not modelled as steps.
+support:
+  - {id: 7.05(e), plain: A transfer allowed as an investment is also allowed as a disposal., quote: "(e) Dispositions permitted by Sections 7.02 (other than Section 7.02(e))"}
+  - {id: "7.05, last paragraph", plain: What leaves properly leaves free of the lenders' claim., quote: "To the extent any Collateral is Disposed of as expressly permitted by this Section 7.05 to any Person other than a Loan Party, such Collateral shall be sold free and clear of the Liens created by the Loan Documents"}
+  - {id: 9.11(a)(ii), plain: The lenders' agent must let go of it., quote: "at the time the property subject to such Lien is transferred or to be transferred as part of or in connection with any transfer permitted hereunder"}
+  - {id: Excluded Subsidiary, plain: An overseas company never has to stand behind the loan., quote: "(b) any Foreign Subsidiary of the Borrower or of any direct or indirect Domestic Subsidiary or Foreign Subsidiary"}
+
+# Changes a lender might ask for. `text` is the wording, the rest is its effect in the model.
+# `lenders_2017` marks the changes J.Crew's lenders really made in Amendment No. 1 (2017), after the brand had gone.
+edits:
+  - id: strike_t
+    title: Cross out the famous sentence, clause (t)
+    text: "Delete Section 7.02(t) in its entirety."
+    lenders_2017: true
+    disable: ["7.02(t)"]
+  - id: cut_150
+    title: Cut the $150 million allowance to $40 million
+    text: "In Section 7.02(c)(iv)(B)(x), replace “the greater of $150,000,000 and 4.00% of Total Assets” with “$40,000,000”."
+    lenders_2017: true
+    caps: {"7.02(c)(iv)": {floor: 40000000, available_amount: true}}
+  - id: cut_100
+    title: Cut the $100 million allowance to $10 million
+    text: "In Section 7.02(n)(i), replace “the greater of $100,000,000 and 3.25% of Total Assets” with “$10,000,000”."
+    lenders_2017: true
+    caps: {"7.02(n)": {floor: 10000000, available_amount: true}}
+  - id: consent
+    title: No declaring a company “outside” without the lenders' permission
+    text: "No Restricted Subsidiary may be designated as an Unrestricted Subsidiary without the prior written consent of the Required Lenders."
+    lenders_2017: true
+    forbid_designation: true
+  - id: ban_unrestricted
+    title: No giving the brand to a company that has been declared “outside”
+    text: "Neither the Borrower nor any Restricted Subsidiary shall transfer any Material Intellectual Property to any Unrestricted Subsidiary."
+    forbid: [{from: [guarantor, nonguarantor], to: [outside]}]
+  - id: ban_anyone
+    title: No giving the brand to anyone the contract does not bind
+    text: "Neither the Borrower nor any Restricted Subsidiary shall transfer any Material Intellectual Property to any Person other than the Borrower or a Restricted Subsidiary, except for fair value paid in cash."
+    forbid: [{from: [guarantor, nonguarantor], to: [outside, partowned, owners]}]

@@ -1,0 +1,2169 @@
+{
+ "contract": "jcrew-2014",
+ "brand": 347029000,
+ "steps_searched": 4,
+ "every_repair": [
+  {
+   "edits": [],
+   "without": [],
+   "facts": {},
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 140000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 140000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 160000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 160000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 50000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 50000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 140000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 140000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 140000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 140000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 160000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 160000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 160000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 160000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 337029000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "brand_owner"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "overseas_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 50000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 50000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 50000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 50000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 140000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 140000000,
+     "src": "overseas_2",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 160000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 160000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 337029000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "brand_owner"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "consent"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 100000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(i)",
+     "amount": 247029000,
+     "src": "brand_owner",
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 100000000,
+     "src": null,
+     "dst": "brand_owner"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 50000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 40000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 50000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_100",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_unrestricted"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 10000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 10000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 10000000,
+     "src": null,
+     "dst": "overseas_1"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left used 7.02(n)"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_100",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [
+    "strike_t",
+    "cut_150",
+    "cut_100",
+    "consent",
+    "ban_unrestricted",
+    "ban_anyone"
+   ],
+   "without": [],
+   "facts": {},
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "no part-owned company holds the brand",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  }
+ ],
+ "what_if": [
+  {
+   "edits": [],
+   "without": [
+    "part_owned"
+   ],
+   "facts": {},
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "declare",
+     "rule": "6.14",
+     "amount": 0,
+     "src": null,
+     "dst": "guarantor_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_2"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_2",
+     "dst": "guarantor_2"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [],
+   "without": [],
+   "facts": {
+    "leverage_test_met": false
+   },
+   "taken": 250000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 150000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 250000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "no outside company exists",
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "what left the guarantors used an allowance"
+   ]
+  },
+  {
+   "edits": [],
+   "without": [
+    "part_owned"
+   ],
+   "facts": {
+    "leverage_test_met": false
+   },
+   "taken": 0,
+   "moves": [],
+   "proof_uses": [
+    "no outside company exists",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "shareholders hold none of it"
+   ]
+  },
+  {
+   "edits": [],
+   "without": [],
+   "facts": {
+    "available_amount": 25000000
+   },
+   "taken": 275000000,
+   "moves": [
+    {
+     "kind": "transfer",
+     "rule": "7.02(c)(iv)",
+     "amount": 175000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(n)",
+     "amount": 100000000,
+     "src": "brand_owner",
+     "dst": "overseas_1"
+    },
+    {
+     "kind": "transfer",
+     "rule": "7.02(t)",
+     "amount": 275000000,
+     "src": "overseas_1",
+     "dst": "part_owned"
+    }
+   ],
+   "proof_uses": [
+    "nothing is negative",
+    "owners stay owners",
+    "part-owned companies stay part-owned",
+    "the allowances hold",
+    "the brand is conserved",
+    "what left the guarantors used an allowance"
+   ]
+  }
+ ],
+ "smallest_repairs": [
+  [
+   "consent",
+   "ban_anyone"
+  ]
+ ],
+ "lenders_2017": {
+  "edits": [
+   "strike_t",
+   "cut_150",
+   "cut_100",
+   "consent"
+  ],
+  "without": [],
+  "facts": {},
+  "taken": 10000000,
+  "moves": [
+   {
+    "kind": "transfer",
+    "rule": "7.02(n)",
+    "amount": 10000000,
+    "src": "brand_owner",
+    "dst": "part_owned"
+   }
+  ],
+  "proof_uses": [
+   "no outside company exists",
+   "nothing is negative",
+   "owners stay owners",
+   "part-owned companies stay part-owned",
+   "the allowances hold",
+   "what left used 7.02(n)"
+  ]
+ },
+ "cites": {
+  "7.02(c)(i)|the Borrower or any Restricted Subsidiary that is a Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party": {
+   "quote": "the Borrower or any Restricted Subsidiary that is a Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party",
+   "line": 1338,
+   "page": 70
+  },
+  "7.02(c)(ii)|(ii) by any Non-Loan Party in any other Non-Loan Party that is a Restricted Subsidiary": {
+   "quote": "(ii) by any Non-Loan Party in any other Non-Loan Party that is a Restricted Subsidiary",
+   "line": 1338,
+   "page": 70
+  },
+  "7.02(c)(iii)|(iii) by any Non-Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party": {
+   "quote": "(iii) by any Non-Loan Party in the Borrower or any Restricted Subsidiary that is a Loan Party",
+   "line": 1338,
+   "page": 70
+  },
+  "7.02(c)(iv)|(B) the aggregate amount of Investments made pursuant to this clause (iv) shall not exceed at any time outstanding the sum of (x) the greater of $150,000,000 and 4.00% of Total Assets and (y) the Available Amount (if positive) at such time": {
+   "quote": "(B) the aggregate amount of Investments made pursuant to this clause (iv) shall not exceed at any time outstanding the sum of (x) the greater of $150,000,000 and 4.00% of Total Assets and (y) the Available Amount (if positive) at such time",
+   "line": 1338,
+   "page": 70
+  },
+  "7.02(n)|(n) other Investments that do not exceed in the aggregate at any time outstanding the sum of (i) the greater of $100,000,000 and 3.25% of Total Assets": {
+   "quote": "(n) other Investments that do not exceed in the aggregate at any time outstanding the sum of (i) the greater of $100,000,000 and 3.25% of Total Assets",
+   "line": 1355,
+   "page": 71
+  },
+  "7.02(n)|any Person in whom the Borrower or any of the Restricted Subsidiaries beneficially owns any Equity Interest that is not a Restricted Subsidiary": {
+   "quote": "any Person in whom the Borrower or any of the Restricted Subsidiaries beneficially owns any Equity Interest that is not a Restricted Subsidiary",
+   "line": 814,
+   "page": 21
+  },
+  "7.02(t)|(t) Investments made by any Restricted Subsidiary that is not a Loan Party to the extent such Investments are financed with the proceeds received by such Restricted Subsidiary from an Investment in such Restricted Subsidiary made pursuant to Sections 7.02(c)(iv), (i)(B) or (n)": {
+   "quote": "(t) Investments made by any Restricted Subsidiary that is not a Loan Party to the extent such Investments are financed with the proceeds received by such Restricted Subsidiary from an Investment in such Restricted Subsidiary made pursuant to Sections 7.02(c)(iv), (i)(B) or (n)",
+   "line": 1362,
+   "page": 72
+  },
+  "7.06(k)|the sum of (i) the amount by which 2.50% of Total Assets (determined at the time of such Restricted Payment) exceeds the Total Asset Percentage Amount": {
+   "quote": "the sum of (i) the amount by which 2.50% of Total Assets (determined at the time of such Restricted Payment) exceeds the Total Asset Percentage Amount",
+   "line": 1448,
+   "page": 78
+  },
+  "7.06(k)|“Total Asset Percentage Amount” means $92,291,150.": {
+   "quote": "“Total Asset Percentage Amount” means $92,291,150.",
+   "line": 979,
+   "page": 33
+  },
+  "6.14|The board of directors of the Borrower may at any time designate any Restricted Subsidiary as an Unrestricted Subsidiary": {
+   "quote": "The board of directors of the Borrower may at any time designate any Restricted Subsidiary as an Unrestricted Subsidiary",
+   "line": 1290,
+   "page": 66
+  },
+  "6.14|The designation of any Subsidiary as an Unrestricted Subsidiary shall constitute an Investment by the Borrower therein at the date of designation in an amount equal to the fair market value": {
+   "quote": "The designation of any Subsidiary as an Unrestricted Subsidiary shall constitute an Investment by the Borrower therein at the date of designation in an amount equal to the fair market value",
+   "line": 1290,
+   "page": 66
+  },
+  "6.14|the Total Leverage Ratio for the Test Period immediately preceding such designation for which financial statements have been delivered pursuant to Section 6.01 is less than or equal to 6.0 to 1.0": {
+   "quote": "the Total Leverage Ratio for the Test Period immediately preceding such designation for which financial statements have been delivered pursuant to Section 6.01 is less than or equal to 6.0 to 1.0",
+   "line": 1290,
+   "page": 66
+  },
+  "7.05(e)|(e) Dispositions permitted by Sections 7.02 (other than Section 7.02(e))": {
+   "quote": "(e) Dispositions permitted by Sections 7.02 (other than Section 7.02(e))",
+   "line": 1411,
+   "page": 75
+  },
+  "7.05, last paragraph|To the extent any Collateral is Disposed of as expressly permitted by this Section 7.05 to any Person other than a Loan Party, such Collateral shall be sold free and clear of the Liens created by the Loan Documents": {
+   "quote": "To the extent any Collateral is Disposed of as expressly permitted by this Section 7.05 to any Person other than a Loan Party, such Collateral shall be sold free and clear of the Liens created by the Loan Documents",
+   "line": 1429,
+   "page": 77
+  },
+  "9.11(a)(ii)|at the time the property subject to such Lien is transferred or to be transferred as part of or in connection with any transfer permitted hereunder": {
+   "quote": "at the time the property subject to such Lien is transferred or to be transferred as part of or in connection with any transfer permitted hereunder",
+   "line": 1556,
+   "page": 88
+  },
+  "Excluded Subsidiary|(b) any Foreign Subsidiary of the Borrower or of any direct or indirect Domestic Subsidiary or Foreign Subsidiary": {
+   "quote": "(b) any Foreign Subsidiary of the Borrower or of any direct or indirect Domestic Subsidiary or Foreign Subsidiary",
+   "line": 750,
+   "page": 18
+  }
+ }
+}
